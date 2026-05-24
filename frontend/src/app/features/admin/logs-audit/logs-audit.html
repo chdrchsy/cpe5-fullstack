@@ -1,0 +1,41 @@
+<section class="stats">
+  <div class="card stat">
+    <div class="iconbox purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12h5l2-6 4 12 2-6h3"/></svg></div>
+    <div><label>Total Log entries</label><b>{{ totalLogs }}</b><p class="trend">System transaction entries</p></div>
+  </div>
+  <div class="card stat">
+    <div class="iconbox red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 9v2m0 4h.01"/></svg></div>
+    <div><label>Security Exceptions</label><b [style.color]="failedCount > 0 ? 'var(--clr-red)' : '#fff'">{{ failedCount }} Exceptions</b><p class="trend">Failed status mappings recorded</p></div>
+  </div>
+</section>
+
+<div class="logs-layout" style="display:grid; grid-template-columns: 2fr 1fr; gap:24px;">
+  <div class="card table-card">
+    <table class="table">
+      <thead>
+        <tr><th>Timestamp</th><th>User Handle</th><th>Action Executed</th><th>Status</th><th>IP Interface</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="auditLogs.length === 0"><td colspan="5"><div class="empty-state"><h3>No telemetry records parsed</h3></div></td></tr>
+        <tr *ngFor="let log of auditLogs">
+          <td style="color:var(--text-muted);">{{ log.timestamp | date:'short' }}</td>
+          <td><strong>Agent node (ID: {{ log.user_id }})</strong></td>
+          <td>{{ log.action_performed }}</td>
+          <td>
+            <span class="status-indicator" [ngClass]="log.action_status === 'SUCCESS' ? 'active' : 'inactive'">
+              {{ log.action_status }}
+            </span>
+          </td>
+          <td><code>{{ log.ip_address || '127.0.0.1' }}</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="side-stack">
+    <div class="card panel">
+      <h3><span class="accent">⬇</span> Data Export Controls</h3>
+      <button class="btn primary" style="width:100%; margin-bottom:10px;" (click)="extractLogsToCSV()">Compile & Download CSV Sheet</button>
+    </div>
+  </aside>
+</div>

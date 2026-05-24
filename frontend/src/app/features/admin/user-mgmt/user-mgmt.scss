@@ -1,0 +1,20 @@
+.management-layout { display: flex; gap: 24px; }
+.table-container { flex-grow: 3; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; th { color: var(--text-muted); font-size: 13px; padding: 14px; border-bottom: 1px solid var(--border-color); } td { padding: 16px; font-size: 13px; border-bottom: 1px solid rgba(255, 255, 255, 0.02); color: #fff; } }
+
+.toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; }
+.input-wrap input, .select-dropdown { background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 6px; color: #fff; font-size: 13px; outline: none; }
+
+.status-indicator {
+  padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;
+  &.active { background: rgba(57, 255, 20, 0.1); color: var(--clr-green); }
+  &.inactive { background: rgba(255, 74, 74, 0.1); color: var(--clr-red); }
+}
+
+.action-mini { background: transparent; border: 1px solid var(--border-color); border-radius: 4px; padding: 4px 8px; font-size: 11px; cursor: pointer; color: #fff; &.cyan { border-color: var(--clr-cyan); color: var(--clr-cyan); } &.red { border-color: var(--clr-red); color: var(--clr-red); } }
+
+.modal-backdrop { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; width: 450px; h3 { color: #fff; margin-top:0; margin-bottom:16px;} }
+.modal-input { width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); padding: 8px; border-radius: 6px; color: #fff; margin-top: 4px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; .span2 { grid-column: span 2; } label { font-size: 12px; color: var(--text-muted); } }
+.btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: #fff; padding: 8px 16px; border-radius: 6px; cursor: pointer; &.primary { background: linear-gradient(135deg, var(--clr-cyan), var(--clr-blue)); border: none; } }

@@ -1,0 +1,54 @@
+<section class="stats">
+  <div class="card stat">
+    <div class="iconbox blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2h8l4 4v16H6z"/></svg></div>
+    <div><label>Total Documents</label><b>{{ totalCount }}</b><p class="trend">Active system indices</p></div>
+  </div>
+  <div class="card stat">
+    <div class="iconbox purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3 20 6v6c0 5-3.5 8-8 9"/></svg></div>
+    <div><label>Restricted Docs</label><b>{{ restrictedCount }}</b><p class="trend">High clearance parameters</p></div>
+  </div>
+</section>
+
+<section class="doc-layout" style="display:grid; grid-template-columns: 2fr 1fr; gap:24px;">
+  <div class="card table-card">
+    <table class="table">
+      <thead>
+        <tr><th>Document Title</th><th>Category</th><th>Access</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="documents.length === 0"><td colspan="4"><div class="empty-state"><h3>No active records indexed</h3></div></td></tr>
+        <tr *ngFor="let doc of documents">
+          <td><strong>📄 {{ doc.title || doc.filename }}</strong></td>
+          <td>{{ doc.category || 'General' }}</td>
+          <td><span class="access-tag">{{ doc.access_level }}</span></td>
+          <td><button class="action-mini red" (click)="purgeDocumentIndex(doc.id)">Purge</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="side-stack">
+    <div class="card panel">
+      <h3><span class="accent">⬆</span> Real-Time Upload Gate</h3>
+      <div class="upload-dropzone" style="border:1px dashed var(--clr-cyan); padding:24px; text-align:center; border-radius:8px; background:rgba(0,242,254,0.02); margin-bottom:16px;">
+        <input type="file" (change)="handleFileDropTarget($event)" id="fileInput" style="display:none;">
+        <label style="cursor:pointer;" for="fileInput">
+          <div style="font-size:28px; color:var(--clr-cyan);">⬆</div>
+          <b style="color:#fff; display:block; margin-top:8px;">{{ selectedFile ? selectedFile.name : 'Click to select upload file payload' }}</b>
+        </label>
+      </div>
+
+      <div class="form-grid" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="field"><label>Custom Document Title</label><input type="text" [(ngModel)]="uploadMetadata.title" class="modal-input"></div>
+        <div class="field">
+          <label>Target Folder Directory</label>
+          <select [(ngModel)]="uploadMetadata.folder_id" class="modal-input">
+            <option [ngValue]="null">Default Root Partition</option>
+            <option *ngFor="let f of folders" [ngValue]="f.id">{{ f.name }}</option>
+          </select>
+        </div>
+        <button class="btn primary" style="width:100%; margin-top:8px;" (click)="executeUploadPipeline()">Transmit Node Package</button>
+      </div>
+    </div>
+  </aside>
+</section>

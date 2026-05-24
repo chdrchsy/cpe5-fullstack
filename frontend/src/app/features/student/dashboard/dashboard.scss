@@ -1,0 +1,58 @@
+// Main Dashboard Panels Setup
+.card.panel {
+  background: #0f172a; // Dark modern panel shade
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 24px;
+  color: #f8fafc;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+// Top Metrics Cards Styles
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 110px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+  border-left: 4px solid #06b6d4 !important; // Neon Accent Border
+
+  .metric-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    h4 {
+      margin: 0;
+      font-size: 0.875rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .accent {
+      font-size: 1.25rem;
+    }
+  }
+
+  h2 {
+    margin: 12px 0 0 0;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+}
+
+// Link Hover states
+.quick a {
+  background: #1e293b;
+  padding: 12px;
+  border-radius: 8px;
+  width: 22%;
+  transition: all 0.2s ease-in-out;
+  font-size: 0.85rem;
+
+  &:hover {
+    background: #06b6d4;
+    color: #0f172a !important;
+    transform: translateY(-2px);
+  }
+}

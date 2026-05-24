@@ -1,0 +1,104 @@
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M6 2h8l4 4v16H6z"/>
+        <path d="M14 2v5h5"/>
+        <path d="M8 12h8M8 16h6"/>
+      </svg>
+      <div>
+        <h1>ERDMS</h1>
+        <p>Electronic Records &<br>Document Management System</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="dashboard" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/>
+          <rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/>
+        </svg>
+        Dashboard
+      </a>
+
+      <a routerLink="users" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="9" cy="8" r="4"/>
+          <path d="M2 21c1-5 13-5 14 0"/><path d="M17 11h5M19.5 8.5v5"/>
+        </svg>
+        User Management
+      </a>
+
+      <a routerLink="folders" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 7h7l2 2h9v10H3z"/>
+        </svg>
+        Folder Management
+      </a>
+
+      <a routerLink="documents" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5"/><path d="M8 13h8M8 17h6"/>
+        </svg>
+        Document Management
+      </a>
+
+      <a routerLink="logs" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>
+        </svg>
+        Logs & Audit Trail
+      </a>
+
+      <a routerLink="settings" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.8 1.8 0 0 0 .36 2l.05.05-2.1 2.1-.05-.05a1.8 1.8 0 0 0-2-.36 1.8 1.8 0 0 0-1.1 1.66V21h-3v-.07A1.8 1.8 0 0 0 10.4 19a1.8 1.8 0 0 0-2 .36l-.05.05-2.1-2.1.05-.05a1.8 1.8 0 0 0 .36-2 1.8 1.8 0 0 0-1.66-1.1H5v-3h.07A1.8 1.8 0 0 0 7 10.4a1.8 1.8 0 0 0-.36-2l-.05-.05 2.1-2.1.05.05a1.8 1.8 0 0 0 2 .36A1.8 1.8 0 0 0 11.9 5V5h3v.07A1.8 1.8 0 0 0 16 7a1.8 1.8 0 0 0 2-.36l.05-.05 2.1 2.1-.05.05a1.8 1.8 0 0 0-.36 2A1.8 1.8 0 0 0 21 11.9V15z"/>
+        </svg>
+        Settings
+      </a>
+    </nav>
+
+    <a class="logout" (click)="executeLogout($event)" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M21 3v18h-8"/>
+      </svg>
+      Logout
+    </a>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title">
+        <router-outlet name="topbar-title"></router-outlet>
+      </div>
+
+      <div class="header-right">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>
+          </svg>
+          <input type="text" placeholder="Global system index lookup..." style="background:transparent; border:none; color:inherit; outline:none; width:100%; margin-left:8px;">
+        </div>
+
+        <div class="bell">
+          <span class="badge" *ngIf="notificationCount > 0">{{ notificationCount }}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+          </svg>
+        </div>
+
+        <div class="profile">
+          <div class="avatar">{{ currentAdmin.initial }}</div>
+          <div>
+            <strong>{{ currentAdmin.name }}</strong>
+            <span>{{ currentAdmin.role }}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <router-outlet></router-outlet>
+  </main>
+</div>

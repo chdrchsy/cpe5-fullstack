@@ -1,0 +1,74 @@
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7">
+        <path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5"/><path d="M8 12h8M8 16h6"/>
+      </svg>
+      <div>
+        <h1>ERDMS</h1>
+        <p>Electronic Records &<br>Document Management System</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="dashboard" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>
+        Dashboard
+      </a>
+      <a routerLink="my-documents" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5"/><path d="M8 13h8M8 17h6"/></svg>
+        My Documents
+      </a>
+      <a routerLink="search" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        Search Documents
+      </a>
+      <a routerLink="categories" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 7h7l2 2h9v10H3z"/></svg>
+        Categories
+      </a>
+      <a routerLink="profile" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-6 14.5-6 16 0"/></svg>
+        Profile
+      </a>
+      <a routerLink="notifications" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+        </svg>
+        Notifications <span class="nav-badge">1</span>
+      </a>
+    </nav>
+    
+    <a class="logout" (click)="logout()" href="javascript:void(0)">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M21 3v18h-8"/></svg>
+      Logout
+    </a>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title">
+        <h2>ERDMS Student Hub</h2>
+        <p>Real-time university record verification pipelines running.</p>
+      </div>
+
+      <div class="header-right">
+        <div class="search" routerLink="search" style="cursor:pointer">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          Search documents by title, keyword, or category...
+        </div>
+        <div class="bell" routerLink="notifications"><span class="badge">1</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </div>
+        <div class="profile">
+          <div class="avatar">{{ activeStudent?.fullName?.charAt(0) }}</div>
+          <div>
+            <strong>{{ activeStudent?.fullName }}</strong>
+            <span>{{ activeStudent?.idNumber }} | Student Account</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <router-outlet></router-outlet>
+  </main>
+</div>

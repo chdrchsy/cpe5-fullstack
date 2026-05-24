@@ -1,0 +1,9 @@
+<div class="card panel">
+  <h3>Active System Bulletins & Notifications</h3>
+  <div class="action-list" style="margin-top: 15px;">
+    <div *ngFor="let a of alerts" class="action-row">
+      <span><i class="mini">🔔</i>{{ a.text }}</span>
+      <small style="color:var(--muted)">{{ a.date }}</small>
+    </div>
+  </div>
+</div>

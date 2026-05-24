@@ -1,0 +1,140 @@
+<section class="stats">
+  <div class="card stat">
+    <div class="iconbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-6 14.5-6 16 0"/>
+      </svg>
+    </div>
+    <div>
+      <label>Total Users</label>
+      <b>{{ totalUsers }}</b>
+      <p class="trend">{{ totalUsers > 0 ? 'Live accounts synchronized' : 'No connected user data' }}</p>
+    </div>
+    <svg class="spark cyan" viewBox="0 0 120 60">
+      <polyline points="4,50 28,35 52,42 76,20 100,28 116,15" *ngIf="totalUsers > 0"/>
+      <polyline points="4,50 116,50" *ngIf="totalUsers === 0"/>
+    </svg>
+  </div>
+
+  <div class="card stat">
+    <div class="iconbox blue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5"/><path d="M8 12h8M8 16h6"/>
+      </svg>
+    </div>
+    <div>
+      <label>Total Uploaded Documents</label>
+      <b>{{ totalDocs }}</b>
+      <p class="trend">{{ totalDocs > 0 ? 'Repository assets indexed' : 'No connected document data' }}</p>
+    </div>
+    <svg class="spark blue" viewBox="0 0 120 60">
+      <polyline points="4,50 28,45 52,25 76,30 100,12 116,5" *ngIf="totalDocs > 0"/>
+      <polyline points="4,50 116,50" *ngIf="totalDocs === 0"/>
+    </svg>
+  </div>
+
+  <div class="card stat">
+    <div class="iconbox purple">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M4 12h5l2-6 4 12 2-6h3"/>
+      </svg>
+    </div>
+    <div>
+      <label>Recent System Activities</label>
+      <b>{{ recentActivitiesCount }}</b>
+      <p class="trend">{{ recentActivitiesCount > 0 ? 'Telemetry pipelines updating' : 'No activity recorded' }}</p>
+    </div>
+    <svg class="spark purple" viewBox="0 0 120 60">
+      <polyline points="4,50 28,48 52,20 76,40 100,15 116,8" *ngIf="recentActivitiesCount > 0"/>
+      <polyline points="4,50 116,50" *ngIf="recentActivitiesCount === 0"/>
+    </svg>
+  </div>
+
+  <div class="card stat">
+    <svg class="donut" viewBox="0 0 120 120">
+      <circle class="track" cx="60" cy="60" r="43"/>
+      <circle class="bar" cx="60" cy="60" r="43" [style.stroke-dasharray]="'270'" [style.stroke-dashoffset]="strokeDashOffset"/>
+    </svg>
+    <div>
+      <label>System Usage</label>
+      <b>{{ usedStorageGB }} GB</b>
+      <p class="trend">{{ storagePercentage }}% of storage used</p>
+      <div class="progress">
+        <span [style.width.%]="storagePercentage"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="grid-3">
+  <div class="card module">
+    <h3>
+      <span class="iconbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-5 13-5 14 0"/></svg></span>
+      User Management
+    </h3>
+    <div class="action-list">
+      <a class="action-row" routerLink="../users"><span><i class="mini cyan">+</i>Create new user accounts</span>›</a>
+      <a class="action-row" routerLink="../users"><span><i class="mini cyan">✎</i>Update user details</span>›</a>
+      <a class="action-row" routerLink="../users"><span><i class="mini red">⌫</i>Delete user accounts</span>›</a>
+      <a class="action-row" routerLink="../users"><span><i class="mini cyan">♙</i>Assign roles</span>›</a>
+    </div>
+  </div>
+
+  <div class="card module">
+    <h3>
+      <span class="iconbox yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h7l2 2h9v10H3z"/></svg></span>
+      Folder Management
+    </h3>
+    <div class="action-list">
+      <a class="action-row" routerLink="../folders"><span><i class="mini yellow">▣</i>Create new folders</span>›</a>
+      <a class="action-row" routerLink="../folders"><span><i class="mini yellow">✎</i>Rename existing folders</span>›</a>
+      <a class="action-row" routerLink="../folders"><span><i class="mini yellow">⌫</i>Delete folders</span>›</a>
+      <a class="action-row" routerLink="../folders"><span><i class="mini yellow">☑</i>Control permissions</span>›</a>
+    </div>
+  </div>
+
+  <div class="card module">
+    <h3>
+      <span class="iconbox blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2h8l4 4v16H6z"/></svg></span>
+      Document Management
+    </h3>
+    <div class="action-list">
+      <a class="action-row" routerLink="../documents"><span><i class="mini blue">↥</i>Upload new documents</span>›</a>
+      <a class="action-row" routerLink="../documents"><span><i class="mini blue">✎</i>Edit document metadata</span>›</a>
+      <a class="action-row" routerLink="../documents"><span><i class="mini blue">⌫</i>Delete documents</span>›</a>
+      <a class="action-row" routerLink="../documents"><span><i class="mini blue">♙</i>Control accessibility</span>›</a>
+    </div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card panel">
+    <h3>Recent Activities <a routerLink="../logs" style="margin-left:auto;color:var(--clr-cyan);font-size:14px;text-decoration:none;">View logs</a></h3>
+    
+    <div class="empty-state" *ngIf="recentLogs.length === 0">
+      <div class="empty-icon">📋</div>
+      <h3>No recent activities</h3>
+      <p>Activities will appear here once users start using the connected system.</p>
+    </div>
+
+    <div class="log-preview-list" *ngIf="recentLogs.length > 0" style="width:100%;">
+      <div class="log-preview-row" *ngFor="let log of recentLogs" style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border-color); font-size:13px;">
+        <div>
+          <span style="color:var(--clr-cyan); margin-right:8px;">[{{ log.action_status }}]</span>
+          <span style="color:var(--text-main)">{{ log.action_performed }}</span>
+        </div>
+        <span style="color:var(--text-muted)">{{ log.timestamp | date:'shortTime' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card panel">
+    <h3><span class="accent">⚡</span> Quick Access</h3>
+    <div class="quick">
+      <a routerLink="../users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="10" cy="7" r="4"/><path d="M3 21c1-6 13-6 14 0"/><path d="M19 11v6M16 14h6"/></svg>Create User</a>
+      <a class="q-yellow" routerLink="../folders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h7l2 2h9v10H3z"/><path d="M18 14h6M21 11v6"/></svg>Create Folder</a>
+      <a class="q-blue" routerLink="../documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M4 19h16"/></svg>Upload Doc</a>
+      <a class="q-purple" routerLink="../logs">📋<br>View Logs</a>
+    </div>
+  </div>
+</section>

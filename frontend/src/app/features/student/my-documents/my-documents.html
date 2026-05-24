@@ -1,0 +1,25 @@
+<div class="card panel">
+  <h3><span class="accent">📄</span> Repository Document Registry</h3>
+  <table class="table">
+    <thead>
+      <tr><th>Document Title</th><th>Category Classification</th><th>Size Metric</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let doc of documentList">
+        <td><strong>{{ doc.title }}</strong></td>
+        <td>{{ doc.category_name || 'General Academic' }}</td>
+        <td>{{ doc.file_size_kb }} KB</td>
+        <td><button class="btn primary" style="height:34px; padding: 0 16px" (click)="download(doc)">Download File</button></td>
+      </tr>
+      <tr *ngIf="documentList.length === 0">
+        <td colspan="4">
+          <div class="empty-state">
+            <div class="empty-icon">📄</div>
+            <h3>No document items discovered</h3>
+            <p>Database queries returned empty records matching your student ID token classification right now.</p>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

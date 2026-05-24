@@ -1,0 +1,91 @@
+<div class="auth-wrapper">
+  <div class="form-card" [class.admin-active]="selectedRole === 'admin'">
+    
+    <div class="brand-header">
+      <img src="assets/lspu.logo.webp" alt="LSPU Logo" class="university-logo">
+      <h2>LSPU Campus - Sign In</h2>
+      <p class="subtitle">Electronic Records & Document Management System</p>
+    </div>
+
+    <div class="role-tabs">
+      <button 
+        type="button" 
+        class="tab-btn student-tab" 
+        [class.active]="selectedRole === 'student'" 
+        (click)="setRole('student')">
+        Student Portal
+      </button>
+      <button 
+        type="button" 
+        class="tab-btn admin-tab" 
+        [class.active]="selectedRole === 'admin'" 
+        (click)="setRole('admin')">
+        Administrator
+      </button>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-field">
+        <label>Institutional Email Address</label>
+        <input 
+          type="email" 
+          formControlName="email" 
+          [placeholder]="selectedRole === 'admin' ? 'e.g. admin-1234@lspu.edu.ph' : 'e.g. 1234-1234@lspu.edu.ph'"
+          autocomplete="off">
+        
+        <span class="field-error" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+          <ng-container *ngIf="selectedRole === 'student'">
+            Please provide a valid student email format (e.g., 1234-1234@lspu.edu.ph).
+          </ng-container>
+          <ng-container *ngIf="selectedRole === 'admin'">
+            Please provide a valid admin email format (e.g., admin-1234@lspu.edu.ph).
+          </ng-container>
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label>Account Password</label>
+        <div class="password-input-container">
+          <input 
+            [type]="showPassword ? 'text' : 'password'" 
+            formControlName="password" 
+            placeholder="••••••••">
+          
+          <button 
+            type="button" 
+            class="visibility-toggle" 
+            (click)="togglePasswordVisibility()"
+            aria-label="Toggle password visibility">
+            <svg *ngIf="!showPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-icon">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <svg *ngIf="showPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-icon">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+          </button>
+        </div>
+        <span class="field-error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+          Password parameters must be entered.
+        </span>
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid" class="action-btn">
+        Authorize Session
+      </button>
+    </form>
+
+    <div class="auth-footer" style="position: relative !important; z-index: 9999 !important;">
+  <p style="color: #94a3b8;">
+    Don't have an account? 
+    <a (click)="redirectToSignup()" 
+       class="link-highlight" 
+       style="cursor: pointer !important; text-decoration: underline; display: inline-block;">
+      {{ selectedRole === 'admin' ? 'Create Admin Account' : 'Create Student Account' }}
+    </a>
+  </p>
+</div>
+  </div>
+</div>

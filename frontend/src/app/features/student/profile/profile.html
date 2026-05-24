@@ -1,0 +1,29 @@
+<div class="panel" *ngIf="!isLoading">
+  <div class="panel-header">
+    <h3>Personal Information</h3>
+    <button type="button" class="btn-edit" (click)="toggleEditMode()">
+      {{ isEditing ? 'Save Changes' : 'Edit Info' }}
+    </button>
+  </div>
+
+  <form #profileForm="ngForm">
+    <div class="profile-grid">
+      <div class="item">
+        <label>Full Name</label>
+        <input [(ngModel)]="profileData.full_name" name="full_name" [readonly]="!isEditing" [class.editable]="isEditing">
+      </div>
+      <div class="item">
+        <label>Student Number</label>
+        <input [(ngModel)]="profileData.id_number" name="id_number" readonly class="locked">
+      </div>
+      <div class="item">
+        <label>Email Address</label>
+        <input [(ngModel)]="profileData.email" name="email" [readonly]="!isEditing" [class.editable]="isEditing">
+      </div>
+      <div class="item">
+        <label>Course</label>
+        <input [(ngModel)]="profileData.course" name="course" [readonly]="!isEditing" [class.editable]="isEditing">
+      </div>
+    </div>
+  </form>
+</div>

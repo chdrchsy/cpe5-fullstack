@@ -1,0 +1,114 @@
+<section class="stats">
+  <div class="card stat">
+    <div class="iconbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M2 21c1-5 12-5 14 0"/><path d="M15 18c1-3 6-3 7 0"/></svg>
+    </div>
+    <div><label>Total Users</label><b>{{ totalCount }}</b><p class="trend">Connected user records</p></div>
+    <svg class="spark cyan" viewBox="0 0 120 60"><polyline points="4,50 116,50"/></svg>
+  </div>
+  <div class="card stat">
+    <div class="iconbox blue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-6 14.5-6 16 0"/><path d="M17 14h4"/></svg>
+    </div>
+    <div><label>Active Users</label><b>{{ activeCount }}</b><p class="trend">System terminals active</p></div>
+    <svg class="spark blue" viewBox="0 0 120 60"><polyline points="4,50 116,50"/></svg>
+  </div>
+  <div class="card stat">
+    <div class="iconbox purple">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="M12 8v7M9 12h6"/></svg>
+    </div>
+    <div><label>Admin Accounts</label><b>{{ adminCount }}</b><p class="trend">System supervisors assigned</p></div>
+    <svg class="spark purple" viewBox="0 0 120 60"><polyline points="4,50 116,50"/></svg>
+  </div>
+  <div class="card stat">
+    <div class="iconbox yellow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="10" cy="7" r="4"/><path d="M3 21c1-6 13-6 14 0"/><path d="m17 11 5 5M22 11l-5 5"/></svg>
+    </div>
+    <div><label>Inactive Users</label><b>{{ inactiveCount }}</b><p class="trend">Deactivated nodes</p></div>
+    <svg class="spark yellow" viewBox="0 0 120 60"><polyline points="4,50 116,50"/></svg>
+  </div>
+</section>
+
+<div class="management-layout">
+  <div class="table-container">
+    <div class="toolbar">
+      <div class="input-wrap">
+        <input type="text" [(ngModel)]="searchTerm" (input)="applyFilterPipelines()" placeholder="Search by name or email...">
+      </div>
+
+      <select [(ngModel)]="selectedRole" (change)="applyFilterPipelines()" class="select-dropdown">
+        <option>All Roles</option><option>Admin</option><option>Student</option><option>Faculty</option>
+      </select>
+
+      <select [(ngModel)]="selectedStatus" (change)="applyFilterPipelines()" class="select-dropdown">
+        <option>All Statuses</option><option>Active</option><option>Inactive</option>
+      </select>
+
+      <button class="btn primary" (click)="showAddModal = true" style="margin-left:auto">＋ Add New User</button>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="filteredUsers.length === 0">
+          <td colspan="5">
+            <div class="empty-state">
+              <div class="empty-icon">👥</div>
+              <h3>No users found matching parameters</h3>
+            </div>
+          </td>
+        </tr>
+        <tr *ngFor="let user of filteredUsers">
+          <td><strong>{{ user.first_name }} {{ user.last_name }}</strong></td>
+          <td>{{ user.email }}</td>
+          <td><span class="role-badge">{{ user.role }}</span></td>
+          <td>
+            <span class="status-indicator" [ngClass]="user.status === 'ACTIVE' ? 'active' : 'inactive'">
+              {{ user.status }}
+            </span>
+          </td>
+          <td>
+            <div style="display:flex; gap:8px;">
+              <button class="action-mini cyan" (click)="toggleAccountState(user)">Toggle</button>
+              <button class="action-mini red" (click)="purgeUserAccount(user.id)">Purge</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="side-stack">
+    <div class="card panel">
+      <h3><span class="accent">⚡</span> Quick Actions</h3>
+      <div class="action-list">
+        <div class="action-row" (click)="showAddModal = true"><span><i class="mini cyan">♙</i><b>Create User</b></span>›</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="modal-backdrop" *ngIf="showAddModal">
+  <div class="modal-card">
+    <h3>Provision Account Entry Node</h3>
+    <div class="form-grid">
+      <div class="field"><label>First Name</label><input type="text" [(ngModel)]="newUser.first_name" class="modal-input"></div>
+      <div class="field"><label>Last Name</label><input type="text" [(ngModel)]="newUser.last_name" class="modal-input"></div>
+      <div class="field span2"><label>Email Address</label><input type="email" [(ngModel)]="newUser.email" class="modal-input"></div>
+      <div class="field">
+        <label>System Role Mapping</label>
+        <select [(ngModel)]="newUser.role" class="modal-input">
+          <option>STUDENT</option><option>ADMIN</option><option>FACULTY</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+      <button class="btn" (click)="showAddModal = false">Cancel</button>
+      <button class="btn primary" (click)="createNewUser()">Save Node</button>
+    </div>
+  </div>
+</div>

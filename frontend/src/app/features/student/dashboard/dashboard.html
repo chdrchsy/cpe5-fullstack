@@ -1,0 +1,113 @@
+<section class="metric-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px;">
+  <div class="card panel metric-card">
+    <div class="metric-header">
+      <span class="accent">📄</span>
+      <h4>Available Documents</h4>
+    </div>
+    <h2>{{ dashboardStats?.availableDocuments || 0 }}</h2>
+  </div>
+
+  <div class="card panel metric-card">
+    <div class="metric-header">
+      <span class="accent">⬇</span>
+      <h4>Downloaded Files</h4>
+    </div>
+    <h2>{{ dashboardStats?.downloadedDocuments || 0 }}</h2>
+  </div>
+
+  <div class="card panel metric-card">
+    <div class="metric-header">
+      <span class="accent">📁</span>
+      <h4>Document Categories</h4>
+    </div>
+    <h2>{{ dashboardStats?.documentCategories || 0 }}</h2>
+  </div>
+
+  <div class="card panel metric-card">
+    <div class="metric-header">
+      <span class="accent">🛡️</span>
+      <h4>Profile Status</h4>
+    </div>
+    <h2 style="color: #22c55e; font-size: 1.5rem; margin-top: 10px;">{{ dashboardStats?.profileStatus || 'ACTIVE' }}</h2>
+  </div>
+</section>
+
+<section class="content-grid" style="display: grid; grid-template-columns: 1fr 2fr; gap: 16px;">
+  
+  <div class="card panel">
+    <h3><span class="accent">♙</span> Personal Profile</h3>
+    <div class="action-list" style="margin-top: 15px;">
+      <div class="action-row" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1f2937;">
+        <span>Full Name</span><strong>{{ studentProfile?.fullName || 'Loading...' }}</strong>
+      </div>
+      <div class="action-row" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1f2937;">
+        <span>Student ID</span><strong>{{ studentProfile?.idNumber || 'Loading...' }}</strong>
+      </div>
+      <div class="action-row" style="display: flex; justify-content: space-between; padding: 8px 0;">
+        <span>Academic Course</span><strong>{{ studentProfile?.course || 'Loading...' }}</strong>
+      </div>
+    </div>
+    <div class="action-list" style="margin-top:15px">
+      <a class="action-row" routerLink="../profile" style="color: #38bdf8; text-decoration: none;">
+        <span><i class="mini">♙</i> View Full Profile Data</span> ›
+      </a>
+    </div>
+  </div>
+
+  <div class="card panel">
+    <h3><span class="accent">📁</span> My Documents Feed</h3>
+    <table class="table" style="width: 100%; margin-top: 15px; border-collapse: collapse; text-align: left;">
+      <thead>
+        <tr style="border-bottom: 2px solid #1f2937; color: #94a3b8;">
+          <th style="padding: 8px;">Document Title</th>
+          <th style="padding: 8px;">Category</th>
+          <th style="padding: 8px;">Download</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doc of recentDocuments" style="border-bottom: 1px solid #1f2937;">
+          <td style="padding: 8px;">{{ doc?.title }}</td>
+          <td style="padding: 8px;">
+            <span class="mini" style="background: #1e293b; padding: 4px 8px; border-radius: 4px;">
+              {{ doc?.category_classification || 'General' }}
+            </span>
+          </td>
+          <td style="padding: 8px;">
+            <button class="btn primary" style="height:32px; padding:0 12px; cursor: pointer;" (click)="download(doc)">⬇</button>
+          </td>
+        </tr>
+        
+        <tr *ngIf="!recentDocuments || recentDocuments.length === 0">
+          <td colspan="3" style="text-align: center; padding: 24px; color: #64748b;">
+            <div class="empty-state">
+              <div class="empty-icon" style="font-size: 2rem; margin-bottom: 8px;">📄</div>
+              <h3>No live data records loaded</h3>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px;">
+  <div class="card panel">
+    <h3><span class="accent">⚡</span> Quick Actions</h3>
+    <div class="quick" style="display: flex; justify-content: space-between; margin-top: 15px; text-align: center;">
+      <a routerLink="../my-documents" style="text-decoration: none; color: #f3f4f6;">📁<br>Browse Files</a>
+      <a routerLink="../search" style="text-decoration: none; color: #f3f4f6;">⌕<br>Find Document</a>
+      <a routerLink="../categories" style="text-decoration: none; color: #f3f4f6;">▽<br>Cat Nodes</a>
+      <a routerLink="../profile" style="text-decoration: none; color: #f3f4f6;">👤<br>Settings</a>
+    </div>
+  </div>
+  
+  <div class="card panel">
+    <h3>Announcements & Reminders</h3>
+    <div class="action-list" style="margin-top: 15px;">
+      <div class="action-row" style="display: flex; justify-content: space-between;">
+        <span><i class="mini">📢</i> LSPU: Capstone Submission Guidelines Issued</span>
+        <b style="color: #38bdf8;">Live</b>
+      </div>
+    </div>
+  </div>
+</section>

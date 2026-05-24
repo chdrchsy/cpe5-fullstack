@@ -1,0 +1,78 @@
+<section class="stats">
+  <div class="card stat">
+    <div class="iconbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h7l2 2h9v10H3z"/></svg></div>
+    <div><label>Total Folders</label><b>{{ totalFolders }}</b><p class="trend">Synchronized system domains</p></div>
+  </div>
+  <div class="card stat">
+    <div class="iconbox blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-5 13-5 14 0"/></svg></div>
+    <div><label>Shared Folders</label><b>{{ sharedCount }}</b><p class="trend">Open network directories</p></div>
+  </div>
+  <div class="card stat">
+    <div class="iconbox purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div>
+    <div><label>Restricted Folders</label><b>{{ restrictedCount }}</b><p class="trend">Encrypted storage nodes</p></div>
+  </div>
+</section>
+
+<section class="card table-card" style="margin-bottom:24px;">
+  <div class="toolbar">
+    <h3 style="margin-right:auto; color:#fff; margin-top:0; margin-bottom:0;">Active Directories</h3>
+    <button class="btn primary" (click)="showCreateModal = true">＋ Create Folder</button>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Folder Name</th><th>Hierarchy Tier</th><th>Access Level</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="folders.length === 0"><td colspan="4"><div class="empty-state"><h3>No active directories indexed</h3></div></td></tr>
+      <tr *ngFor="let item of folders">
+        <td><strong>📁 {{ item.name }}</strong></td>
+        <td>{{ item.parent_folder_id ? 'Subdirectory (ID: '+item.parent_folder_id+')' : 'Root Layer' }}</td>
+        <td><span class="access-tag">{{ item.access_level }}</span></td>
+        <td><button class="action-mini red" (click)="deleteFolderNode(item.id)">Purge</button></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="folder-layout" style="display:grid; grid-template-columns: 2fr 1fr; gap:24px;">
+  <div class="card panel tree">
+    <h3 style="color:#fff; margin-top:0;">Folder Hierarchy Map</h3>
+    <div class="tree-root" style="padding-top:10px;">
+      <div class="tree-node-item" *ngFor="let root of rootFolders" style="margin-bottom:12px;">
+        <div class="tree-label" style="color:var(--clr-cyan); font-weight:600;">▼ 📁 {{ root.name }}</div>
+        <div class="entry-child" *ngFor="let child of root.children" style="margin-left:24px; padding-left:12px; border-left:1px dashed rgba(255,255,255,0.1); color:var(--text-main); padding-top:4px;">
+          ↳ 📂 {{ child.name }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-backdrop" *ngIf="showCreateModal">
+  <div class="modal-card">
+    <h3>Initialize Directory Frame</h3>
+    <div class="form-grid" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="field"><label>Folder Name</label><input type="text" [(ngModel)]="newFolderName" class="modal-input"></div>
+      <div class="field">
+        <label>Parent Node Assignment</label>
+        <select [(ngModel)]="selectedParentId" class="modal-input">
+          <option [ngValue]="null">Leave as Root Domain Layer</option>
+          <option *ngFor="let f of folders" [ngValue]="f.id">{{ f.name }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Access Framework Policy</label>
+        <select [(ngModel)]="selectedAccessLevel" class="modal-input">
+          <option>PUBLIC</option><option>SHARED</option><option>RESTRICTED</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+      <button class="btn" (click)="showCreateModal = false">Cancel</button>
+      <button class="btn primary" (click)="createFolderNode()">Commit Node</button>
+    </div>
+  </div>
+</div>

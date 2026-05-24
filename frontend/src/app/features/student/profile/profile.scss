@@ -1,0 +1,33 @@
+.panel { background: #111827; padding: 2rem; border-radius: 12px; color: white; }
+.panel-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.item label { display: block; color: #94a3b8; font-size: 0.8rem; margin-bottom: 5px; }
+
+.item input {
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #e2e8f0;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.item input.editable {
+  background: #1e293b;
+  border-color: #06b6d4;
+  outline: none;
+}
+
+.item input.locked { opacity: 0.5; cursor: not-allowed; }
+
+.btn-edit {
+  background: #06b6d4;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}

@@ -1,0 +1,104 @@
+<div class="auth-wrapper">
+  <div class="form-card" [class.admin-card]="isAdminMode">
+    
+    <div class="brand-header">
+      <img src="assets/lspu.logo.webp" alt="LSPU Logo" class="university-logo">
+      <h2>{{ isAdminMode ? 'Admin Account Creation' : 'Create Student Account' }}</h2>
+      <p class="subtitle">Electronic Records & Document Management System</p>
+    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-field" *ngIf="!isAdminMode">
+        <label>Student Number</label>
+        <input type="text" formControlName="studentNumber" placeholder="e.g. 2021-0123">
+        <span class="field-error" *ngIf="signupForm.get('studentNumber')?.touched && signupForm.get('studentNumber')?.invalid">
+          Please enter a valid student number format (e.g. 2021-0123).
+        </span>
+      </div>
+
+      <div class="form-field" *ngIf="isAdminMode">
+        <label>Administrative Security Passcode</label>
+        <input type="password" formControlName="adminCode" placeholder="Enter assigned system token">
+        <span class="field-error" *ngIf="signupForm.get('adminCode')?.touched && signupForm.get('adminCode')?.invalid">
+          Administrative verification passcode parameter required.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label>Full Name</label>
+        <input type="text" formControlName="fullName" placeholder="e.g. Juan Dela Cruz">
+        <span class="field-error" *ngIf="signupForm.get('fullName')?.touched && signupForm.get('fullName')?.invalid">
+          Full identification name is required.
+        </span>
+      </div>
+
+      <ng-container *ngIf="!isAdminMode">
+        <div class="form-field">
+          <label>Degree Program / Course</label>
+          <select formControlName="course">
+            <option value="">Select your degree path</option>
+            <option *ngFor="let course of courses" [value]="course.value">
+              {{ course.label }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Year Level</label>
+          <select formControlName="yearLevel">
+            <option value="">Select active year level</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+          </select>
+        </div>
+      </ng-container>
+
+      <div class="form-field">
+        <label>Official Institutional Email</label>
+        <input 
+          type="email" 
+          formControlName="email" 
+          [placeholder]="isAdminMode ? 'e.g. admin-1234@lspu.edu.ph' : 'e.g. 1234-1234@lspu.edu.ph'">
+        
+        <span class="field-error" *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid">
+          <span *ngIf="!isAdminMode">Requires student email address layout (e.g., 1234-1234@lspu.edu.ph).</span>
+          <span *ngIf="isAdminMode">Requires administrator email address layout (e.g., admin-1234@lspu.edu.ph).</span>
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label>Account Password</label>
+        <input type="password" formControlName="password" placeholder="••••••••">
+        <span class="field-error" *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.invalid">
+          Password must be a minimum length parameters of 8 characters.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label>Confirm Account Password</label>
+        <input type="password" formControlName="confirmPassword" placeholder="••••••••">
+        <span class="field-error" *ngIf="signupForm.get('confirmPassword')?.touched && signupForm.hasError('mismatch')">
+          The passwords entered do not match.
+        </span>
+      </div>
+
+      <button type="submit" [disabled]="signupForm.invalid" class="action-btn">
+        Register Account Profile
+      </button>
+    </form>
+
+    <div class="auth-footer" style="position: relative !important; z-index: 9999 !important; margin-top: 15px;">
+      <p style="color: #94a3b8;">
+        Already have an account? 
+        <a (click)="redirectToLogin()" 
+           class="link-highlight" 
+           style="cursor: pointer !important; text-decoration: underline; display: inline-block; padding: 5px;">
+          Sign in
+        </a>
+      </p>
+    </div>
+  </div>
+</div>

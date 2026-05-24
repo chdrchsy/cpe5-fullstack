@@ -1,0 +1,43 @@
+<div class="layout-main-side">
+  <div>
+    <div class="card panel" style="margin-bottom:18px">
+      <div class="toolbar">
+        <input type="text" class="input" style="flex:1" [(ngModel)]="queryText" placeholder="Search documents by title, keyword, or topic...">
+      </div>
+    </div>
+
+    <div class="card panel">
+      <h3>Search Results <span class="nav-badge">{{ searchedResults.length }} results</span></h3>
+      <table class="table">
+        <thead>
+          <tr><th>Document Title</th><th>Category</th><th>Format</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let doc of searchedResults">
+            <td>{{ doc.title }}</td>
+            <td>{{ doc.category_name }}</td>
+            <td>{{ doc.file_type }}</td>
+            <td><button class="btn primary" style="height:32px" (click)="download(doc)">Fetch</button></td>
+          </tr>
+          <tr *ngIf="searchedResults.length === 0">
+            <td colspan="4">
+              <div class="empty-state">
+                <div class="empty-icon">⌕</div>
+                <h3>No search results found</h3>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <aside class="side-stack">
+    <div class="card panel">
+      <h3>▽ Live Query Refining</h3>
+      <div class="form-grid">
+        <div class="field span2"><label>Active Scope Filters</label><div class="fake-input">Auto-filtering matching keys active</div></div>
+      </div>
+    </div>
+  </aside>
+</div>

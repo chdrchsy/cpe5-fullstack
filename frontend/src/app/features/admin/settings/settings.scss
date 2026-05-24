@@ -1,0 +1,7 @@
+.cyber-switch {
+  appearance: none; -webkit-appearance: none; width: 40px; height: 20px;
+  background: rgba(255,255,255,0.1); border-radius: 20px; position: relative; outline: none; cursor: pointer;
+  transition: background 0.3s;
+  &:checked { background: var(--clr-cyan); &::before { transform: translateX(20px); } }
+  &::before { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; top: 2px; left: 2px; background: #fff; transition: transform 0.3s; }
+}

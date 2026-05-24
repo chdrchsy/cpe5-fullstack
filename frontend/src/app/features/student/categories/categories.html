@@ -1,0 +1,32 @@
+<div class="layout-main-side">
+  <div class="card panel">
+    <h3>📂 Institutional Categories</h3>
+    <div class="action-list">
+      <div *ngFor="let f of folders" class="action-row" style="cursor:pointer" [class.accent]="activeFolder?.folder_id === f.folder_id" (click)="selectFolder(f)">
+        <span><i class="mini">📁</i>{{ f.folder_name }}</span>
+        <b>Inspect Folder ›</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="card panel">
+    <h3>Documents Inside: <span class="accent">{{ activeFolder ? activeFolder.folder_name : 'No category targeted' }}</span></h3>
+    <table class="table">
+      <thead>
+        <tr><th>File Title</th><th>Type</th><th>Get</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doc of currentFolderDocuments">
+          <td>{{ doc.title }}</td>
+          <td>{{ doc.file_type }}</td>
+          <td><button class="btn primary" style="height:32px" (click)="download(doc)">Download</button></td>
+        </tr>
+        <tr *ngIf="currentFolderDocuments.length === 0">
+          <td colspan="3">
+            <div class="empty-state"><h3>Select an folder directory category to display database records.</h3></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
